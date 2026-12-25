@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
+/* Black and white from the logo, grey from the uniform. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --coal: #0a0a0b;
+  --coal-2: #17171a;
+  --ink: #f6f7fa;
+  --steel: #b9bac3;
+  --danger: #b3161b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-coal: var(--coal);
+  --color-coal-2: var(--coal-2);
+  --color-ink: var(--ink);
+  --color-steel: var(--steel);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-barlow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html { background: var(--coal); -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+
+body {
+  background: var(--coal);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+@layer base { :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; } }
+::selection { background: var(--steel); color: var(--coal); }
+
+@layer components {
+  .display {
+    font-family: var(--font-barlow), sans-serif;
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Staggered character hover swap */
+.char-label { display: inline-block; overflow: hidden; position: relative; vertical-align: bottom; }
+.char-label > span {
+  display: inline-block; position: relative;
+  text-shadow: 0 1.3em currentColor;
+  transition: transform .5s cubic-bezier(.625,.05,0,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):hover .char-label > span { transform: translateY(-1.3em); }
+}
+
+.u-link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .3em; transition: text-decoration-color .25s; }
+.u-link:hover { text-decoration-color: currentColor; }
+
+/* Logo reveal on first load */
+.preloader { animation: lift .55s cubic-bezier(.7,0,.2,1) .65s forwards; }
+.preloader-mark { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lift { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
